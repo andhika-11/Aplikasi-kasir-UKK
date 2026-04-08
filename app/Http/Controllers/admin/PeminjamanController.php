@@ -128,16 +128,13 @@ class PeminjamanController extends Controller
         }
 
         // 3. COPY DATA ke Tabel Pengembalian
-        // PERBAIKAN: Mengganti key 'tanggal_pinjam' menjadi 'tanggal_pinjam_dulu'
-        // Sesuai dengan nama kolom di database Anda yang menyebabkan error.
+
         Pengembalian::create([
             'id_anggota'              => $pinjam->id_anggota,
             'id_buku'                 => $pinjam->id_buku,
-
-            // INI YANG SEBELUMNYA SALAH NAMA KOLOM
             'tanggal_pinjam_dulu'     => $pinjam->tanggal_pinjam,
 
-            'tanggal_kembali_rencana' => $pinjam->tanggal_kembali, // Pastikan kolom ini ada di DB pengembalians
+            'tanggal_kembali_rencana' => $pinjam->tanggal_kembali,
             'tanggal_dikembalikan'    => $tgl_kembali_aktual->toDateString(),
             'denda'                   => $denda
         ]);

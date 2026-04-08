@@ -133,9 +133,6 @@ class BukuController extends Controller
 {
     $buku = Buku::findOrFail($id);
 
-    // Hapus data anak-anaknya dulu (Manual Delete di tabel berelasi)
-    // Pastikan Anda mengimport DB di atas: use Illuminate\Support\Facades\DB;
-
     // 1. Hapus riwayat pengembalian buku ini
     \Illuminate\Support\Facades\DB::table('pengembalians')->where('id_buku', $id)->delete();
 

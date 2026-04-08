@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perpustakaan Wijaya Kusuma - Landing Page</title>
+    <title>Perpuskita</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -207,6 +207,50 @@
             font-size: 0.95rem;
             text-align: justify;
         }
+
+        /* --- FOOTER STYLES --- */
+        .footer-section {
+            background-color: var(--primary-navy);
+            color: #CBD5E0;
+        }
+        .footer-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+        .footer-text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #A0AEC0;
+        }
+        .footer-title {
+            color: #FFFFFF;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+        .footer-link {
+            color: #A0AEC0;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: block;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+        }
+        .footer-link:hover {
+            color: var(--accent-indigo);
+            transform: translateX(5px);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            text-align: center;
+            color: #718096;
+        }
     </style>
 </head>
 <body>
@@ -400,6 +444,59 @@
                 Perpuskita adalah platform digital yang menyediakan akses ke berbagai koleksi buku dan materi bacaan lainnya secara online. Dengan tujuan untuk mempromosikan budaya membaca dan mempermudah akses ke literatur berkualitas, Perpuskita menawarkan berbagai genre buku, mulai dari fiksi, non-fiksi, hingga literatur akademis. Pengguna dapat membaca buku langsung dari perangkat mereka tanpa perlu mengunjungi perpustakaan fisik. Dengan fitur pencarian yang canggih, rekomendasi buku yang dipersonalisasi, dan kemampuan untuk menyimpan buku favorit, Perpuskita menjadi solusi ideal bagi para pecinta buku di era digital ini. Melalui platform ini, diharapkan literasi dan minat baca masyarakat dapat terus meningkat.
             </p>
         </div>
+
+        {{-- FOOTER SECTION --}}
+        <footer class="footer-section rounded-4 p-4 p-md-5 mt-5">
+            <div class="row g-4">
+                {{-- Brand & Deskripsi --}}
+                <div class="col-lg-5 pe-lg-5">
+                    <h4 class="footer-brand">Perpus<span style="color: var(--accent-indigo);">Kita</span></h4>
+                    <p class="footer-text text-justify">
+                        Platform perpustakaan digital interaktif yang didedikasikan untuk memajukan literasi dan memudahkan civitas akademika dalam mengeksplorasi ilmu pengetahuan kapan saja dan di mana saja.
+                    </p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-light opacity-75 fs-5 hover-opacity-100 transition"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-light opacity-75 fs-5 hover-opacity-100 transition"><i class="bi bi-twitter"></i></a>
+                        <a href="https://www.instagram.com/andh1ka_07?igsh=bDMyNXZ1dzhkbXA0" target="_blank" class="text-light opacity-75 fs-5 hover-opacity-100 transition"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                {{-- Link Tautan (Diarahkan agar login/register dulu) --}}
+                <div class="col-lg-3 col-md-6 mt-5 mt-lg-0">
+                    <h5 class="footer-title">Tautan Cepat</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="#" onclick="askToLogin(event)" class="footer-link"><i class="bi bi-chevron-right me-1 small" style="color: var(--accent-indigo);"></i> Dashboard Utama</a></li>
+                        <li><a href="#" onclick="askToLogin(event)" class="footer-link"><i class="bi bi-chevron-right me-1 small" style="color: var(--accent-indigo);"></i> Jelajah Katalog Buku</a></li>
+                        <li><a href="#" onclick="askToLogin(event)" class="footer-link"><i class="bi bi-chevron-right me-1 small" style="color: var(--accent-indigo);"></i> Koleksi Favorit</a></li>
+                        <li><a href="#" onclick="askToLogin(event)" class="footer-link"><i class="bi bi-chevron-right me-1 small" style="color: var(--accent-indigo);"></i> Riwayat Peminjaman</a></li>
+                    </ul>
+                </div>
+
+                {{-- Kontak --}}
+                <div class="col-lg-4 col-md-6 mt-5 mt-lg-0">
+                    <h5 class="footer-title">Hubungi Kami</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li class="d-flex align-items-start mb-3">
+                            <i class="bi bi-geo-alt-fill fs-5 me-3" style="color: var(--accent-indigo);"></i>
+                            <span class="footer-text mb-0">Jl. Literasi Bangsa No. 123, Kompleks Pendidikan, Jakarta</span>
+                        </li>
+                        <li class="d-flex align-items-center mb-3">
+                            <i class="bi bi-envelope-fill fs-5 me-3" style="color: var(--accent-indigo);"></i>
+                            <span class="footer-text mb-0">support@perpuskita.sch.id</span>
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <i class="bi bi-telephone-fill fs-5 me-3" style="color: var(--accent-indigo);"></i>
+                            <span class="footer-text mb-0">+62 811 2233 4455</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; {{ date('Y') }} <strong>Perpuskita</strong>. Hak Cipta Dilindungi Undang-Undang. 
+            </div>
+        </footer>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

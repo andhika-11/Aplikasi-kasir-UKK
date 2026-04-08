@@ -8,7 +8,7 @@ use App\Models\Anggota;
 use App\Models\Kelas;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Database\QueryException; // Tambahkan ini untuk menangani error database
+use Illuminate\Database\QueryException; // Menangani error database
 
 class AnggotaController extends Controller
 {
@@ -45,7 +45,7 @@ class AnggotaController extends Controller
         return view('auth.admin.anggota.edit', compact('anggota', 'data_kelas'));
     }
 
-    // --- PROSES SIMPAN DATA BARU ---
+    // --- PROSES SIMPAN DATA ANGGOTA BARU ---
     public function store(Request $request)
     {
         // 1. Validasi Input
@@ -83,7 +83,7 @@ class AnggotaController extends Controller
         return redirect()->route('admin.anggota.index')->with('success', 'Anggota berhasil ditambahkan!');
     }
 
-    // --- PROSES UPDATE DATA ---
+    // --- PROSES UPDATE DATA ANGGOTA ---
     public function update(Request $request, $id)
     {
         $anggota = Anggota::findOrFail($id);
@@ -114,7 +114,7 @@ class AnggotaController extends Controller
             $data['password'] = Hash::make($request->password);
         }
 
-        // 4. Cek apakah Foto diganti?
+        // 4.  ganti Foto?
         if ($request->hasFile('foto')) {
             // Hapus foto lama jika ada di storage
             if ($anggota->foto && Storage::disk('public')->exists($anggota->foto)) {
@@ -132,7 +132,7 @@ class AnggotaController extends Controller
         return redirect()->route('admin.anggota.index')->with('success', 'Data anggota diperbarui!');
     }
 
-    // --- PROSES HAPUS DATA ---
+    // --- PROSES HAPUS DATA ANGGOTA ---
     public function destroy($id)
     {
         $anggota = Anggota::findOrFail($id);
@@ -157,5 +157,27 @@ class AnggotaController extends Controller
             // Jika ada error database lain
             return back()->with('error', 'Terjadi kesalahan pada database saat menghapus.');
         }
+    }
+
+    // =================================================================
+    // TAMBAHAN: PROSES SIMPAN KELAS BARU (DARI MODAL)
+    // =================================================================
+    public function storeKelas(Request $request)
+    {
+        // 1. Validasi input nama kelas agar tidak boleh kosong dan harus unik
+        $request->validate([
+            'nama_kelas' => 'required|string|max:255|unique:kelas,nama_kelas',
+        ], [
+            'nama_kelas.required' => 'Nama kelas wajib diisi.',
+            'nama_kelas.unique'   => 'Nama kelas ini sudah ada di dalam sistem.',
+        ]);
+
+        // 2. Simpan kelas ke dalam database
+        Kelas::create([
+            'nama_kelas' => strtoupper($request->nama_kelas) // Disimpan dalam huruf kapital agar rapi
+        ]);
+
+        // 3. Kembalikan pengguna ke halaman sebelumnya dengan pesan sukses
+        return redirect()->back()->with('success', 'Kelas baru berhasil ditambahkan!');
     }
 }

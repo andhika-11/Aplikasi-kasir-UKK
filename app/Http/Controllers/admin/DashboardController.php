@@ -37,7 +37,7 @@ class DashboardController extends Controller
             ->get();
 
         // ==========================================
-        // DATA GRAFIK 1: HARIAN (7 Hari Terakhir)
+        // DATA GRAFIK HARIAN
         // ==========================================
         $labelHarian = [];
         $dataPinjamHarian = [];
@@ -52,7 +52,7 @@ class DashboardController extends Controller
         }
 
         // ==========================================
-        // DATA GRAFIK 2: MINGGUAN (4 Minggu di Bulan Ini)
+        // DATA GRAFIK MINGGUAN
         // ==========================================
         $labelMingguan = ['Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'];
         $dataPinjamMingguan = [];
@@ -68,7 +68,7 @@ class DashboardController extends Controller
         }
 
         // ==========================================
-        // DATA GRAFIK 3: BULANAN (12 Bulan di Tahun Ini)
+        // DATA GRAFIK BULANAN
         // ==========================================
         $labelBulanan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
         $dataPinjamBulanan = [];

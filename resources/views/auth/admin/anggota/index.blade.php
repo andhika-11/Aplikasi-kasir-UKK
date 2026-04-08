@@ -59,8 +59,6 @@
 
         <div class="container-fluid p-4">
 
-            {{-- ALERT BOX YANG LAMA SUDAH DIHAPUS, DIGANTIKAN OLEH TOASTER DI SCRIPT BAWAH --}}
-
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h4 class="fw-bold text-dark mb-1">Daftar Anggota</h4>
@@ -68,9 +66,16 @@
                         <i class="bi bi-arrow-counterclockwise"></i> Reset Filter
                     </a>
                 </div>
-                <button class="btn btn-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahAnggota">
-                    <i class="bi bi-plus-lg me-2"></i> Tambah Anggota
-                </button>
+
+                {{-- MODIFIKASI: Wrapper untuk dua tombol --}}
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahKelas">
+                        <i class="bi bi-bookmark-plus me-1"></i> Tambah Kelas
+                    </button>
+                    <button class="btn btn-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahAnggota">
+                        <i class="bi bi-person-plus-fill me-1"></i> Tambah Anggota
+                    </button>
+                </div>
             </div>
 
             <div class="card border-0 shadow-sm mb-4 rounded-4">
@@ -160,6 +165,32 @@
                 </div>
             </div>
 
+        </div>
+    </div>
+</div>
+
+{{-- MODAL TAMBAH KELAS BARU --}}
+<div class="modal fade" id="modalTambahKelas" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow">
+            {{-- Pastikan Anda membuat route admin.kelas.store di web.php --}}
+            <form action="{{ route('admin.kelas.store') }}" method="POST">
+                @csrf
+                <div class="modal-header text-dark border-bottom-0 pt-4 pb-0 px-4">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-bookmark-plus text-primary me-2"></i>Tambah Kelas Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nama Kelas</label>
+                        <input type="text" name="nama_kelas" class="form-control" placeholder="Contoh: XII RPL 1" required>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 px-4 pb-4">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Kelas</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -408,6 +439,7 @@
             });
 
             // Buka Modal Kembali (Supaya user bisa langsung benerin)
+            // Karena sekarang ada dua modal, asumsikan error ini untuk form anggota
             var myModal = new bootstrap.Modal(document.getElementById('modalTambahAnggota'));
             myModal.show();
         @endif

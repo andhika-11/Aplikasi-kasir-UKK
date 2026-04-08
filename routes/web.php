@@ -57,8 +57,7 @@ Route::middleware(['auth:admin'])
         // Dashboard
         Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
 
-        // [BARU] Manajemen Kategori
-        // Ini yang memperbaiki error "Route [admin.kategori.index] not defined"
+        // Manajemen Kategori
         Route::resource('kategori', KategoriController::class);
 
         // Manajemen Buku
@@ -66,6 +65,9 @@ Route::middleware(['auth:admin'])
 
         // Manajemen Anggota
         Route::resource('anggota', AnggotaController::class);
+
+        // [BARU] Route Tambah Kelas (Ditangani oleh AnggotaController)
+        Route::post('/kelas/store', [AnggotaController::class, 'storeKelas'])->name('kelas.store');
 
         // Custom Route Peminjaman Admin (Pengembalian)
         Route::get('/peminjaman/pengembalian', [AdminPeminjaman::class, 'pengembalian'])
