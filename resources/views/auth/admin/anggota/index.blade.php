@@ -59,48 +59,62 @@
 
         <div class="container-fluid p-4">
 
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <div>
-                    <h4 class="fw-bold text-dark mb-1">Daftar Anggota</h4>
-                    <a href="{{ route('admin.anggota.index') }}" class="btn btn-sm btn-outline-secondary">
-                        <i class="bi bi-arrow-counterclockwise"></i> Reset Filter
-                    </a>
-                </div>
-
-                {{-- MODIFIKASI: Wrapper untuk dua tombol --}}
-                <div class="d-flex gap-2">
-                    <button class="btn btn-outline-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahKelas">
-                        <i class="bi bi-bookmark-plus me-1"></i> Tambah Kelas
-                    </button>
-                    <button class="btn btn-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#modalTambahAnggota">
-                        <i class="bi bi-person-plus-fill me-1"></i> Tambah Anggota
-                    </button>
-                </div>
+            {{-- Judul Halaman --}}
+            <div class="mb-4">
+                <h4 class="fw-bold text-dark mb-1">Daftar Anggota</h4>
+                <small class="text-muted">Kelola data siswa dan kelas perpustakaan.</small>
             </div>
 
-            <div class="card border-0 shadow-sm mb-4 rounded-4">
-                <div class="card-body p-3 bg-light rounded-4">
-                    <form action="{{ route('admin.anggota.index') }}" method="GET">
-                        <div class="row g-2">
-                            <div class="col-md-4">
-                                <input type="text" name="search" class="form-control" placeholder="Cari Nama / NIS..." value="{{ request('search') }}">
-                            </div>
-                            <div class="col-md-3">
-                                <select name="kelas" class="form-select">
-                                    <option value="">Semua Kelas</option>
-                                    @foreach($data_kelas as $kls)
-                                        <option value="{{ $kls->nama_kelas }}" {{ request('kelas') == $kls->nama_kelas ? 'selected' : '' }}>{{ $kls->nama_kelas }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-md-2">
-                                <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search"></i> Cari</button>
+            {{-- KOTAK KONTROL (Pencarian, Filter, dan Tombol Tambah disatukan agar rapi) --}}
+            <div class="card border-0 shadow-sm mb-4 rounded-4 bg-white">
+                <div class="card-body p-3">
+                    <div class="row g-3 align-items-center">
+
+                        {{-- Bagian Kiri: Form Pencarian & Filter --}}
+                        <div class="col-12 col-xl-7">
+                            <form action="{{ route('admin.anggota.index') }}" method="GET" class="mb-0">
+                                <div class="row g-2">
+                                    <div class="col-12 col-md-5">
+                                        <div class="input-group shadow-sm">
+                                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+                                            <input type="text" name="search" class="form-control border-start-0 bg-light ps-0" placeholder="Cari Nama / NIS..." value="{{ request('search') }}">
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <select name="kelas" class="form-select bg-light shadow-sm">
+                                            <option value="">Semua Kelas</option>
+                                            @foreach($data_kelas as $kls)
+                                                <option value="{{ $kls->nama_kelas }}" {{ request('kelas') == $kls->nama_kelas ? 'selected' : '' }}>{{ $kls->nama_kelas }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-3 d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary w-100 shadow-sm">Cari</button>
+                                        <a href="{{ route('admin.anggota.index') }}" class="btn btn-light border shadow-sm px-3" title="Reset Filter">
+                                            <i class="bi bi-arrow-counterclockwise"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        {{-- Bagian Kanan: Tombol Aksi Tambah --}}
+                        <div class="col-12 col-xl-5">
+                            <div class="d-flex gap-2 justify-content-xl-end mt-2 mt-xl-0">
+                                <button type="button" class="btn btn-outline-primary shadow-sm flex-grow-1 flex-md-grow-0" data-bs-toggle="modal" data-bs-target="#modalTambahKelas">
+                                    <i class="bi bi-bookmark-plus me-1"></i> Kelas Baru
+                                </button>
+                                <button type="button" class="btn btn-primary shadow-sm flex-grow-1 flex-md-grow-0" data-bs-toggle="modal" data-bs-target="#modalTambahAnggota">
+                                    <i class="bi bi-person-plus-fill me-1"></i> Anggota Baru
+                                </button>
                             </div>
                         </div>
-                    </form>
+
+                    </div>
                 </div>
             </div>
 
+            {{-- TABEL DATA ANGGOTA --}}
             <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                 <div class="card-body p-0">
                     <div class="table-responsive">
@@ -173,7 +187,6 @@
 <div class="modal fade" id="modalTambahKelas" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content border-0 shadow">
-            {{-- Pastikan Anda membuat route admin.kelas.store di web.php --}}
             <form action="{{ route('admin.kelas.store') }}" method="POST">
                 @csrf
                 <div class="modal-header text-dark border-bottom-0 pt-4 pb-0 px-4">
@@ -409,10 +422,9 @@
 
     // --- SWEETALERT TOASTER NOTIFICATIONS ---
     document.addEventListener('DOMContentLoaded', function() {
-        // Konfigurasi Toaster
         const Toast = Swal.mixin({
             toast: true,
-            position: 'top-end', // Pojok Kanan Atas
+            position: 'top-end',
             showConfirmButton: false,
             timer: 3000,
             timerProgressBar: true,
@@ -422,7 +434,6 @@
             }
         });
 
-        // 1. Jika Sukses (Session Success)
         @if(session('success'))
             Toast.fire({
                 icon: 'success',
@@ -430,16 +441,12 @@
             });
         @endif
 
-        // 2. Jika Gagal Validasi (Session Errors)
         @if ($errors->any())
-            // Tampilkan Toaster Error
             Toast.fire({
                 icon: 'error',
                 title: 'Gagal menyimpan data. Periksa inputan Anda.'
             });
 
-            // Buka Modal Kembali (Supaya user bisa langsung benerin)
-            // Karena sekarang ada dua modal, asumsikan error ini untuk form anggota
             var myModal = new bootstrap.Modal(document.getElementById('modalTambahAnggota'));
             myModal.show();
         @endif
